@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <Console name="JsonConsole" target="SYSTEM_OUT">
+            <JsonTemplateLayout eventTemplateUri="classpath:JsonLayout.json">
+                <!-- Optional: pretty print in dev (set to false in prod) -->
+                <!-- <eventTemplateAdditionalField key="pretty" value="true"/> -->
+            </JsonTemplateLayout>
+        </Console>
+    </Appenders>
+
+    <Loggers>
+        <!-- Root logger -->
+        <Root level="INFO">
+            <AppenderRef ref="JsonConsole"/>
+        </Root>
+
+        <!-- Reduce noise from Spring/Actuator -->
+        <Logger name="org.springframework" level="INFO"/>
+        <Logger name="org.apache.catalina" level="INFO"/>
+    </Loggers>
+</Configuration>

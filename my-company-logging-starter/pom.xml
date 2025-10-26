@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 👇 Inherit from the ROOT parent (not Spring Boot directly) -->
+    <parent>
+        <groupId>com.example</groupId>
+        <artifactId>custom-spring-boot-parent</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>my-company-logging-starter</artifactId>
+    <packaging>jar</packaging>
+
+    <name>My Company Logging Starter</name>
+
+    <!-- No need to redeclare Spring Boot version — inherited! -->
+
+    <dependencies>
+        <!-- These are PROVIDED by the parent (microservices will supply them) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-log4j2</artifactId>
+            <!--<scope>provided</scope>-->
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-layout-template-json</artifactId>
+
+        </dependency>
+    </dependencies>
+</project>

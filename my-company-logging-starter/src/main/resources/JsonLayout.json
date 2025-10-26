@@ -1,0 +1,28 @@
+{
+  "timestamp": {
+    "$resolver": "timestamp",
+    "pattern": {
+      "format": "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
+      "timeZone": "UTC"
+    }
+  },
+  "level": { "$resolver": "level", "field": "name" },
+  "logger": { "$resolver": "logger", "field": "name" },
+  "thread": { "$resolver": "thread", "field": "name" },
+  "message": { "$resolver": "message", "stringified": true },
+  "uuid": {
+    "$resolver": "mdc",
+    "key": "uuid",
+    "default": "N/A"
+  },
+
+  "location": {
+    "class": { "$resolver": "source", "field": "className" },
+    "method": { "$resolver": "source", "field": "methodName" },
+    "line": { "$resolver": "source", "field": "lineNumber" }
+  },
+  "exception": { "$resolver": "exception", "field": "stackTrace" },
+  "context": {
+    "$resolver": "mdc"
+  }
+}
